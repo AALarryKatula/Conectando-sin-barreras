@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conectando Sin Barreras - Brecha Digital</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #1a1a2e;
+      background: #f8f9fa;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header & Nav */
+    header {
+      background: #1a1a2e;
+      color: #fff;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #4cc9f0;
+    }
+    .logo span { color: #f72585; }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.8rem;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      transition: color 0.3s;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: #4cc9f0; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px; height: 3px;
+      background: #fff;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: #fff;
+      padding: 6rem 1.5rem 3rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .hero h1 span { color: #f72585; }
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      opacity: 0.9;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: #f72585;
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #d81b60;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(247,37,133,0.4);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: #4cc9f0;
+      border: 2px solid #4cc9f0;
+      margin-left: 1rem;
+    }
+    .btn-secondary:hover {
+      background: #4cc9f0;
+      color: #1a1a2e;
+    }
+
+    /* Sections general */
+    section { padding: 5rem 0; }
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      margin-bottom: 0.6rem;
+      color: #1a1a2e;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: #6c757d;
+      margin-bottom: 3rem;
+      font-size: 1.05rem;
+    }
+    .bg-light { background: #fff; }
+
+    /* About */
+    .about-content { max-width: 850px; margin: 0 auto; }
+    .about-content p { color: #495057; margin-bottom: 1.2rem; font-size: 1.05rem; }
+    .about-content ul { margin: 0 0 1.2rem 1.5rem; color: #495057; }
+    .about-content li { margin-bottom: 0.4rem; font-size: 1.02rem; }
+
+    /* Valores */
+    .valores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.2rem;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+    .valor-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: #1a1a2e;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border-left: 4px solid #f72585;
+      transition: transform 0.3s;
+    }
+    .valor-card:hover { transform: translateY(-4px); }
+
+    /* Tutoriales */
+    .tutoriales-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .tutorial-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .tutorial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    }
+    .tutorial-card .card-img {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #fff;
+    }
+    .tutorial-card .card-body { padding: 1.5rem; }
+    .tutorial-card .card-body h4 { margin-bottom: 0.5rem; color: #1a1a2e; }
+    .tutorial-card .card-body p { color: #6c757d; font-size: 0.95rem; }
+    .tutorial-card .card-body .tag {
+      display: inline-block;
+      background: #e9ecef;
+      color: #495057;
+      padding: 0.2rem 0.8rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    /* Videos */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .video-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    .video-thumb {
+      height: 200px;
+      background: #1a1a2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #4cc9f0;
+      position: relative;
+    }
+    .video-thumb .play-btn {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: rgba(247,37,133,0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: #fff;
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+    .video-thumb .play-btn:hover { transform: scale(1.1); }
+    .video-card .card-body { padding: 1.5rem; }
+    .video-card .card-body h4 { margin-bottom: 0.4rem; color: #1a1a2e; }
+    .video-card .card-body p { color: #6c757d; font-size: 0.9rem; }
+
+    /* Herramientas */
+    .herramientas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    .herramienta-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: transform 0.3s;
+    }
+    .herramienta-card:hover { transform: translateY(-5px); }
+    .herramienta-card .icon {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+    .herramienta-card h4 { margin-bottom: 0.5rem; color: #1a1a2e; }
+    .herramienta-card p { color: #6c757d; font-size: 0.9rem; }
+    .herramienta-card .btn-small {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      background: #4cc9f0;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    .herramienta-card .btn-small:hover { background: #3aa8d8; }
+
+    /* Consejos */
+    .consejos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .consejo-card {
+      display: flex;
+      gap: 1.2rem;
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.8rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    .consejo-card .num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #f72585;
+      min-width: 50px;
+    }
+    .consejo-card h4 { margin-bottom: 0.4rem; color: #1a1a2e; }
+    .consejo-card p { color: #6c757d; font-size: 0.93rem; }
+
+    /* Contacto */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border: 2px solid #e9ecef;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border 0.3s;
+      background: #fff;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: #4cc9f0;
+    }
+    .contact-form textarea { resize: vertical; min-height: 140px; }
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; justify-content: center; }
+    .contact-info .item { display: flex; align-items: center; gap: 1rem; }
+    .contact-info .item .icon {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: #e9ecef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+    .contact-info .item strong { display: block; color: #1a1a2e; }
+    .contact-info .item span { color: #6c757d; font-size: 0.95rem; }
+
+    /* Footer */
+    footer {
+      background: #1a1a2e;
+      color: #adb5bd;
+      padding: 3rem 0 1.5rem;
+      text-align: center;
+    }
+    footer .social {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    footer .social a {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: background 0.3s;
+    }
+    footer .social a:hover { background: #f72585; }
+    footer p { font-size: 0.9rem; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: #1a1a2e;
+        padding: 1rem 2rem;
+        gap: 1rem;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      }
+      .nav-links.active { display: flex; }
+      .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+      .hamburger.active span:nth-child(2) { opacity: 0; }
+      .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+      .hero .btn-secondary { margin-left: 0; margin-top: 1rem; }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .about-grid { text-align: center; }
+
+      .consejo-card { flex-direction: column; text-align: center; }
+      .consejo-card .num { min-width: auto; }
+    }
+
+    @media (max-width: 480px) {
+      section { padding: 3rem 0; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Simple toast */
+    .toast {
+      position: fixed;
+      bottom: 2rem; left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #1a1a2e;
+      color: #fff;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      opacity: 0;
+      transition: all 0.4s;
+      z-index: 2000;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="#" class="logo" style="display:flex;align-items:center;gap:0.7rem">
+        <img src="Logo/Logo.jpeg" alt="Conectando Sin Barreras" style="height:40px;width:auto;border-radius:8px">
+        <span style="font-size:1.2rem;font-weight:700;color:#4cc9f0">Conectando<span style="color:#f72585">SinBarreras</span></span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#acerca">Acerca de</a></li>
+        <li><a href="#tutoriales">Tutoriales</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#herramientas">Herramientas</a></li>
+        <li><a href="#consejos">Consejos</a></li>
+        <li><a href="#contacto">Contáctanos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div>
+      <h1>Conectando <span>Sin Barreras</span></h1>
+      <p>Todos merecemos acceso al mundo digital. Te ayudamos a cerrar la brecha con recursos prácticos, tutoriales y herramientas gratuitas.</p>
+      <div>
+        <a href="#acerca" class="btn btn-primary">Explorar</a>
+        <a href="#tutoriales" class="btn btn-secondary">Ver tutoriales</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Acerca de -->
+  <section id="acerca" class="bg-light">
+    <div class="container">
+      <h2 class="section-title">Conectando Sin Barreras</h2>
+      <p class="section-subtitle" style="margin-bottom:2rem">Por un mundo digital sin barreras.</p>
+
+      <div class="about-content">
+        <p><strong>Conectando Sin Barreras</strong> es una campaña digital enfocada en promover la inclusión, la accesibilidad y la alfabetización tecnológica en estudiantes de preparatoria y universidad.</p>
+        <p>El proyecto nace a partir de la problemática de la brecha digital, una desigualdad que afecta el acceso, uso y aprovechamiento de las tecnologías digitales. Aunque muchas personas cuentan con internet y redes sociales, todavía existen dificultades relacionadas con habilidades digitales, desinformación y accesibilidad.</p>
+        <p>Nuestra campaña busca reducir principalmente:</p>
+        <ul>
+          <li><strong>la segunda brecha digital</strong>, relacionada con el uso y las competencias tecnológicas,</li>
+          <li><strong>y la tercera brecha digital</strong>, relacionada con los beneficios que las personas obtienen mediante la tecnología.</li>
+        </ul>
+        <p>A través de contenido educativo, publicaciones informativas y comunidades digitales, buscamos ayudar a los estudiantes a:</p>
+        <ul>
+          <li>desarrollar habilidades digitales,</li>
+          <li>utilizar internet de manera segura y responsable,</li>
+          <li>identificar desinformación,</li>
+          <li>y aprovechar mejor las herramientas tecnológicas en el ámbito académico y social.</li>
+        </ul>
+        <p>Actualmente, la campaña no cuenta con los recursos necesarios para combatir directamente la primera brecha digital, relacionada con infraestructura y acceso a internet. Sin embargo, uno de nuestros objetivos a futuro es expandir el proyecto y colaborar con instituciones, escuelas y organizaciones para generar un mayor impacto social.</p>
+      </div>
+
+      <h3 style="text-align:center;font-size:1.6rem;color:#0f3460;margin:3rem 0 0.4rem">Nuestra misión</h3>
+      <p style="text-align:center;color:#495057;max-width:750px;margin:0 auto 2.5rem;font-size:1.05rem">Promover una cultura digital más inclusiva, accesible y responsable para que ningún estudiante quede atrás en la era tecnológica.</p>
+
+      <h3 style="text-align:center;font-size:1.6rem;color:#0f3460;margin-bottom:0.4rem">Nuestra visión</h3>
+      <p style="text-align:center;color:#495057;max-width:750px;margin:0 auto 2.5rem;font-size:1.05rem">Construir una comunidad digital donde la tecnología sea una herramienta de inclusión, aprendizaje y oportunidades para todos.</p>
+
+      <h3 style="text-align:center;font-size:1.6rem;color:#0f3460;margin-bottom:1.8rem">Nuestros valores</h3>
+      <div class="valores-grid">
+        <div class="valor-card">Inclusión</div>
+        <div class="valor-card">Accesibilidad</div>
+        <div class="valor-card">Educación digital</div>
+        <div class="valor-card">Responsabilidad</div>
+        <div class="valor-card">Igualdad de oportunidades</div>
+        <div class="valor-card">Participación comunitaria</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tutoriales -->
+  <section id="tutoriales">
+    <div class="container">
+      <h2 class="section-title">Tutoriales</h2>
+      <p class="section-subtitle">Aprende paso a paso a usar la tecnología</p>
+      <div class="tutoriales-grid">
+        <div class="tutorial-card">
+          <div class="card-img" style="background:linear-gradient(135deg,#4cc9f0,#0f3460)">💻</div>
+          <div class="card-body">
+            <h4>Primeros pasos en la computadora</h4>
+            <p>Desde encender el equipo hasta usar el teclado y el ratón con confianza.</p>
+            <span class="tag">Principiante</span>
+          </div>
+        </div>
+        <div class="tutorial-card">
+          <div class="card-img" style="background:linear-gradient(135deg,#f72585,#b5179e)">📱</div>
+          <div class="card-body">
+            <h4>Usa tu smartphone al máximo</h4>
+            <p>Configuración básica, aplicaciones esenciales y seguridad en tu celular.</p>
+            <span class="tag">Principiante</span>
+          </div>
+        </div>
+        <div class="tutorial-card">
+          <div class="card-img" style="background:linear-gradient(135deg,#7209b7,#3a0ca3)">🔐</div>
+          <div class="card-body">
+            <h4>Seguridad en internet</h4>
+            <p>Protege tus datos, crea contraseñas seguras y evita estafas en línea.</p>
+            <span class="tag">Intermedio</span>
+          </div>
+        </div>
+        <div class="tutorial-card">
+          <div class="card-img" style="background:linear-gradient(135deg,#f8961e,#f3722c)">📧</div>
+          <div class="card-body">
+            <h4>Correo electrónico y videollamadas</h4>
+            <p>Cómo crear una cuenta, enviar mensajes y hacer videollamadas con Zoom o Meet.</p>
+            <span class="tag">Principiante</span>
+          </div>
+        </div>
+        <div class="tutorial-card">
+          <div class="card-img" style="background:linear-gradient(135deg,#43aa8b,#2d6a4f)">📄</div>
+          <div class="card-body">
+            <h4>Documentos y almacenamiento en la nube</h4>
+            <p>Google Docs, Drive y cómo guardar tus archivos de forma segura.</p>
+            <span class="tag">Intermedio</span>
+          </div>
+        </div>
+        <div class="tutorial-card">
+          <div class="card-img" style="background:linear-gradient(135deg,#4895ef,#4361ee)">🌍</div>
+          <div class="card-body">
+            <h4>Navegación web eficiente</h4>
+            <p>Buscar información, evaluar fuentes y organizar tus sitios favoritos.</p>
+            <span class="tag">Principiante</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Videos -->
+  <section id="videos" class="bg-light">
+    <div class="container">
+      <h2 class="section-title">Videos</h2>
+      <p class="section-subtitle">Contenido visual para aprender más rápido</p>
+      <div class="videos-grid">
+        <div class="video-card">
+          <div class="video-thumb">
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="card-body">
+            <h4>Cómo organizar mejor los archivos en la computadora</h4>
+            <p>Aprende a mantener tus documentos ordenados y siempre al alcance.</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumb">
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="card-body">
+            <h4>Cómo proteger correctamente tus datos personales</h4>
+            <p>Consejos prácticos para mantener tu información segura en línea.</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumb">
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="card-body">
+            <h4>Herramientas básicas de utilidad para tu computadora</h4>
+            <p>Descubre programas esenciales que facilitan tu día a día digital.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Herramientas -->
+  <section id="herramientas">
+    <div class="container">
+      <h2 class="section-title">Herramientas</h2>
+      <p class="section-subtitle">Recursos gratuitos para facilitar tu vida digital</p>
+      <div class="herramientas-grid">
+        <div class="herramienta-card">
+          <div class="icon">📶</div>
+          <h4>Internet gratuito</h4>
+          <p>Mapa de puntos WiFi públicos y programas de conectividad social en tu país.</p>
+          <a href="#" class="btn-small">Ver mapa</a>
+        </div>
+        <div class="herramienta-card">
+          <div class="icon">📚</div>
+          <h4>Cursos gratuitos</h4>
+          <p>Plataformas con cursos en línea sin costo para desarrollar habilidades digitales.</p>
+          <a href="#" class="btn-small">Explorar cursos</a>
+        </div>
+        <div class="herramienta-card">
+          <div class="icon">♿</div>
+          <h4>Accesibilidad</h4>
+          <p>Extensiones y configuraciones para hacer la web más accesible para todos.</p>
+          <a href="#" class="btn-small">Ver herramientas</a>
+        </div>
+        <div class="herramienta-card">
+          <div class="icon">🗣️</div>
+          <h4>Traductores</h4>
+          <p>Herramientas de traducción y dictado por voz para romper barreras idiomáticas.</p>
+          <a href="#" class="btn-small">Probar</a>
+        </div>
+        <div class="herramienta-card">
+          <div class="icon">📱</div>
+          <h4>Apps esenciales</h4>
+          <p>Catálogo de aplicaciones básicas que todos deberían tener en su dispositivo.</p>
+          <a href="#" class="btn-small">Ver apps</a>
+        </div>
+        <div class="herramienta-card">
+          <div class="icon">🔍</div>
+          <h4>Búsqueda de empleo</h4>
+          <p>Plataformas y consejos para buscar trabajo en línea desde cualquier lugar.</p>
+          <a href="#" class="btn-small">Buscar empleo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Consejos -->
+  <section id="consejos" class="bg-light">
+    <div class="container">
+      <h2 class="section-title">Consejos</h2>
+      <p class="section-subtitle">Recomendaciones prácticas para tu vida digital</p>
+      <div class="consejos-grid">
+        <div class="consejo-card">
+          <div class="num">01</div>
+          <div>
+            <h4>Empieza con lo básico</h4>
+            <p>No necesitas saber todo de golpe. Aprende una cosa a la vez: encender el equipo, abrir un programa, usar el ratón. La práctica constante es la clave.</p>
+          </div>
+        </div>
+        <div class="consejo-card">
+          <div class="num">02</div>
+          <div>
+            <h4>Pregunta sin miedo</h4>
+            <p>Nadie nace sabiendo. Busca ayuda en familiares, amigos o grupos comunitarios. Todos podemos enseñar y aprender algo nuevo cada día.</p>
+          </div>
+        </div>
+        <div class="consejo-card">
+          <div class="num">03</div>
+          <div>
+            <h4>Protege tu información</h4>
+            <p>No compartas datos personales en sitios dudosos. Usa contraseñas distintas para cada servicio y actívate la autenticación en dos pasos siempre que puedas.</p>
+          </div>
+        </div>
+        <div class="consejo-card">
+          <div class="num">04</div>
+          <div>
+            <h4>Desconéctate también</h4>
+            <p>El equilibrio es importante. Programa momentos sin pantallas para descansar la vista, moverte y conectar con las personas a tu alrededor.</p>
+          </div>
+        </div>
+        <div class="consejo-card">
+          <div class="num">05</div>
+          <div>
+            <h4>Actualiza tus dispositivos</h4>
+            <p>Mantén el sistema operativo y las aplicaciones actualizadas. Las actualizaciones corrigen fallos de seguridad y mejoran el rendimiento.</p>
+          </div>
+        </div>
+        <div class="consejo-card">
+          <div class="num">06</div>
+          <div>
+            <h4>Explora y experimenta</h4>
+            <p>No tengas miedo de explorar nuevas aplicaciones o funciones. La mejor manera de aprender es experimentando en un entorno seguro.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto">
+    <div class="container">
+      <h2 class="section-title">Contáctanos</h2>
+      <p class="section-subtitle">¿Tienes dudas o sugerencias? Escríbenos</p>
+      <div class="contact-grid">
+        <div>
+          <form class="contact-form" id="contactForm">
+            <input type="text" placeholder="Tu nombre" required>
+            <input type="email" placeholder="Tu correo electrónico" required>
+            <input type="text" placeholder="Asunto">
+            <textarea placeholder="Escribe tu mensaje aquí..." required></textarea>
+            <button type="submit" class="btn btn-primary" style="width:fit-content">Enviar mensaje</button>
+          </form>
+        </div>
+        <div class="contact-info">
+          <div class="item">
+            <div class="icon">✉️</div>
+            <div>
+              <strong>Correo</strong>
+              <span>conectandosinbarreras@gmail.com</span>
+            </div>
+          </div>
+          <div class="item">
+            <div class="icon">💬</div>
+            <div>
+              <strong>WhatsApp</strong>
+              <span>+52 55 1234 5678</span>
+            </div>
+          </div>
+          <div class="item">
+            <div class="icon">📍</div>
+            <div>
+              <strong>Ubicación</strong>
+              <span>Ciudad de México, México</span>
+            </div>
+          </div>
+          <div class="item">
+            <div class="icon">🕐</div>
+            <div>
+              <strong>Horario</strong>
+              <span>Lun a Vie 9:00 - 18:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="social">
+        <a href="https://www.instagram.com/conectando.sin.barreras?igsh=bGNkNTRrMzZkZTAx" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/share/1Bcz3eY5wV/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://whatsapp.com/channel/0029VbCnKR3HbFVBxrKItF2u" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+      <p>&copy; 2026 Conectando Sin Barreras — Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">✅ Mensaje enviado con éxito. Gracias por contactarnos.</div>
+
+  <script>
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+    // Close menu on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // Contact form
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      this.reset();
+      setTimeout(() => toast.classList.remove('show'), 4000);
+    });
+  </script>
+</body>
+</html>
